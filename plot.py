@@ -616,7 +616,7 @@ def print_radius_in_water(vol):
   return 
 
 if __name__ == "__main__":
-  #plot_profiles(nam='rad ang')
+  plot_profiles(nam='rad ang')
   plot_volume_and_angle()
   plot_graphical_abstract()
   print_radius_in_water(18.96)

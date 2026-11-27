@@ -614,7 +614,7 @@ int main(int argc, char *argv[])
   remove_old_data_files();
 
   const double angleSave_fine = 0.001;
-  const double radSave_fine   = 0.0001;
+  const double radSave_fine   = 0.0002;
   const double angleSave_coarse = 0.02;
   const double radSave_coarse   = 0.1;
 
