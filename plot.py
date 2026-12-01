@@ -15,6 +15,7 @@ plt.rcParams.update({"text.usetex": True, 'font.size': 14})
 inFol = 'simData/'
 outFol = 'plots/'
 cav = 0.3
+thinLine = 1
 
 STORED_COLS = (0, 1, 2, 5, 6)
 CAPLEN_COL = 4  # not stored; always 1 in the parameter sweep
@@ -236,13 +237,13 @@ def plot_volume_and_angle():
   axHei[0].set_ylabel('$\\frac{h}{\\lambda}$', rotation=0, size=22, labelpad=10)
   
   xx=np.linspace(0,1)
-  axR[0].plot(xx, xx**(1/3), c='k', lw=.1)
+  axR[0].plot(xx, xx**(1/3), c='k', lw=thinLine)
   xx=np.linspace(1,4)
-  axR[0].plot(xx, xx, c='k', lw=.1)
+  axR[0].plot(xx, xx, c='k', lw=thinLine)
   xx=np.linspace(0,.5)
-  axR[1].plot(xx, 3.832/2*xx, c='k', lw=.1)
+  axR[1].plot(xx, 3.832/2*xx, c='k', lw=thinLine)
   xx=np.linspace(.5,1)
-  axR[1].plot(xx, 3.832*xx**2, c='k', lw=.1)
+  axR[1].plot(xx, 3.832*xx**2, c='k', lw=thinLine)
   
   with open(inFol + 'BinRadMaxVol.txt', encoding='utf-8') as f: df = np.loadtxt(f)
   sideInds = df[:,2]<=np.pi*1e-3
@@ -272,8 +273,8 @@ def plot_volume_and_angle():
   axI.plot(df[:,0], df[:, 6], c='r')
 
   xx = np.linspace(0, 4,10000)
-  axV[0].plot(xx, 2 * np.pi * xx, lw=.1, c='k')
-  axI.plot(xx, 2 * np.pi * xx, lw=.1, c='k')
+  axV[0].plot(xx, 2 * np.pi * xx, lw=thinLine, c='k')
+  axI.plot(xx, 2 * np.pi * xx, lw=thinLine, c='k')
 
   axV[0].set_xlabel('$r_0/\\lambda$')
   axR[0].set_xlabel('$r_0/\\lambda$')
@@ -295,15 +296,15 @@ def plot_volume_and_angle():
 
   #with open(inFol + 'BinRadMaxAng.txt', encoding='utf-8') as f: df = np.loadtxt(f)
   #axA[0].plot(df[:,0], (1 - df[:,2]/np.pi)**2, c='r', ls='dashed')
-  axA[0].plot(df[:,0], df[:,0]/3.5, c='k', lw=.1)
-  axA[1].plot(df[:,0], df[:,0]/3.5, c='k', lw=.1)
+  axA[0].plot(df[:,0], df[:,0]/3.5, c='k', lw=thinLine)
+  axA[1].plot(df[:,0], df[:,0]/3.5, c='k', lw=thinLine)
   def line(x, a, b, c, d):
     m = (d - b) / (c - a)
     q = b - m * a
     print(f"y = {m:.4g}x + {q:.4g}")
     return m * x + q
-  line, = axA[0].plot(df[:,0], line(df[:,0],.4,.25,3.219,1), c='k', lw=.1, zorder=3)
-  line.set_dashes([50, 30])  # 5 pt dash, 3 pt gap
+  line, = axA[0].plot(df[:,0], line(df[:,0],.4,.25,3.219,1), ls='dashed', c='k', lw=thinLine, zorder=3)
+  #line.set_dashes([5, 3])  # 5 pt dash, 3 pt gap
   #axA[0].plot(df[:,0], (df[:,0]-3.219)/3.6+1, c='k', lw=.5)
   
   kwargs = {'marker': 'o', 'ms': 5, 'clip_on': False, 'zorder': 4, 'alpha':.7, 'mew':0}
@@ -316,9 +317,9 @@ def plot_volume_and_angle():
     if 'rad' in fname: 
       axInd = 0
       extremInd = np.argmax(df[:, 2])
-      axV[0].plot( df[:indVol, 0], df[:indVol, 6], c='grey', lw=0.1)
-      axR[0].plot( df[:indVol, 0], df[:indVol, 5], c='grey', lw=0.1)
-      axI.plot( df[:indVol, 0], df[:indVol, 6], c='grey', lw=0.1)
+      axV[0].plot( df[:indVol, 0], df[:indVol, 6], c='grey', lw=thinLine)
+      axR[0].plot( df[:indVol, 0], df[:indVol, 5], c='grey', lw=thinLine)
+      axI.plot( df[:indVol, 0], df[:indVol, 6], c='grey', lw=thinLine)
     elif 'ang' in fname: 
       axInd = 1
       extremInd = np.argmax(df[:, 0])
@@ -326,8 +327,8 @@ def plot_volume_and_angle():
       if round(angl * 100) == 100:
         extremInd=1
         df[extremInd, 0]=3.831698723 #from BinAngMaxRad
-      axV[1].plot( [angl**3, angl**3], [0, df[indVol, 6]], c='grey', lw=0.1)
-      axR[1].plot( (1 - df[:indVol, 2] / np.pi), df[:indVol, 5], c='grey', lw=0.1)
+      axV[1].plot( [angl**3, angl**3], [0, df[indVol, 6]], c='grey', lw=thinLine)
+      axR[1].plot( (1 - df[:indVol, 2] / np.pi), df[:indVol, 5], c='grey', lw=thinLine)
     else: continue
     axHei[axInd].plot(df[:indVol + 1, 6], -df[:indVol + 1, 1], c='grey', lw=0.5, alpha=0.5)
     if 'ang' in fname and round(angl * 100) % 20 == 10 and angl > .4:
@@ -338,7 +339,7 @@ def plot_volume_and_angle():
                 rf"$\frac{{r_0}}{{\lambda}}\!=\!{df[0, 0]:.1f}$", va='bottom', ha='center', zorder=5)
     axA[axInd].plot( [df[0, 0], df[extremInd, 0]], 
       [ (1 - df[0, 2] / np.pi)**2, (1 - df[extremInd, 2] / np.pi)**2], 
-      c='grey', lw=0.1)
+      c='grey', lw=thinLine)
     if 'rad' in fname:
       if round(df[0, 0] * 10) % 10 != 5: continue
       axV[0].plot( df[:indVol, 0], df[:indVol, 6], c='grey')
@@ -444,10 +445,10 @@ def plot_volume_and_angle():
   #with open(inFol + 'BinAngMaxRad.txt', encoding='utf-8') as f: df = np.loadtxt(f)
   #axA[1].plot(df[:,0], (1 - df[:,2]/np.pi)**2, c='b', ls='dashed')
   xx = np.linspace(0, 1)
-  axV[1].plot(xx**3, 4 * np.pi * (0.0104 * xx * 180) ** 3 / 3, lw=.1, c='k')
+  axV[1].plot(xx**3, 4 * np.pi * (0.0104 * xx * 180) ** 3 / 3, lw=thinLine, c='k')
   xx = np.linspace(0, 4)
-  line, = axA[1].plot(xx, xx/3.219, lw=.1, c='k', zorder=3)
-  line.set_dashes([50, 30])  # 5 pt dash, 3 pt gap
+  line, = axA[1].plot(xx, xx/3.219, lw=thinLine, ls='dashed', c='k', zorder=3)
+  #line.set_dashes([5, 3])  # 5 pt dash, 3 pt gap
   axA[1].axvspan(3.219, 3.832, color='whitesmoke')
   axV[1].set_xlabel('$\\phi_0^3/\\pi^3$')
   axR[1].set_xlabel('$\\phi_0/\\pi$')

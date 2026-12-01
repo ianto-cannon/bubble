@@ -297,7 +297,7 @@ ax_phi.tick_params(which="both", direction="in", top=True, right=True)
 ax_phi.axvspan(R_GUIDE, R_BAND_END, color="whitesmoke", zorder=0)
 
 xx = np.linspace(0, 4, 500)
-ax_phi.plot(xx, xx / 3.5, c="k", lw=0.1, zorder=1)
+ax_phi.plot(xx, xx / 3.5, c="k", lw=1, zorder=1)
 
 try:
   with open(SIM + BLUE_REF, encoding="utf-8") as f:
