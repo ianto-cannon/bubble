@@ -1260,6 +1260,7 @@ FUNCTION {initialize.controls}
   default.etal.number 'etal.number :=
   default.use.doi.all 'use.doi.all :=
 }
+EXECUTE {initialize.controls}
 
 INTEGERS { len }
 

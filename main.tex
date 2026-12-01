@@ -13,13 +13,14 @@
 \hypersetup{colorlinks=true, allcolors=blue}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
 \usetikzlibrary{arrows.meta, positioning, shapes.geometric}
-\nocite{rsc-control}
+\bibliographystyle{rsc}
 \title{Bubble detachment from circular cavities and flat surfaces}
 \author{Ianto Cannon,\orcid{0000-0002-1676-9338}\textsuperscript{*a}  Stefan Endres,\orcid{0000-0002-9501-2762}\textsuperscript{b,c}, Lutz M\"adler\orcid{0000-0002-7073-0733}\textsuperscript{b,c} and Marc Avila\orcid{0000-0001-5988-1090}\textsuperscript{a,c}}
 \begin{abstract}
 We determine the maximum stable volume of bubbles attached to flat surfaces as a function of contact radius, contact angle, and capillary length $\lambda$. By solving the Young--Laplace equation using a shooting method, we calculate equilibrium bubble shapes and determine when bubbles detach through three distinct modes: necking at the cavity, sideways instability, and spreading followed by necking on the surrounding surface. The largest bubble that can stay attached has a volume of $18.96\,\lambda^3$, corresponding to a detached radius of $4.620\,\mathrm{mm}$ in water. It occurs for a pinned bubble in a cavity of radius $3.219\,\lambda$ and for a spreading bubble as the contact angle approaches $\pi$ radians. No stable axisymmetric bubble can span a cavity wider than $3.832\,\lambda$. A bubble in a cavity of radius $r_c$ unpins and spreads if the three-phase wetting angle is greater than $\approx\pi\sqrt{r_c/3.5\lambda}$ radians. Our predicted detachment volumes agree well with experimental measurements of electrolytic, boiling, and carbonated bubbles, as well as pendant drops. These results bring together and extend previous analytical estimates and, by symmetry, also apply directly to pendant drops.
 \end{abstract}
 \begin{document}
+\nocite{rsc-control}
 \maketitle
 
 \affil{a}{Center of Applied Space Technology and Microgravity -- ZARM, University of Bremen, 28359 Bremen, Germany. E-mail: \href{mailto:ianto.cannon@zarm.uni-bremen.de}{ianto.cannon@zarm.uni-bremen.de}}
@@ -309,6 +310,5 @@ The data and code that support the findings of this article are openly available
 
 This research was supported by the University of Bremen and the State of Bremen within the Humans on Mars Initiative and partially supported by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany's Excellence Strategy – EXC-3036 The Martian Mindset, project number: 533607631. I.~Cannon gratefully acknowledges financial support from the Alexander von Humboldt Foundation through a Humboldt Fellowship for Postdoctoral Researchers.
 
-\bibliography{electrolysis,rsc}
-
+\bibliography{rsc,electrolysis}
 \end{document}
