@@ -15,7 +15,7 @@ plt.rcParams.update({"text.usetex": True, 'font.size': 14})
 inFol = 'simData/'
 outFol = 'plots/'
 cav = 0.3
-thinLine = 1
+thinLine = .5
 
 STORED_COLS = (0, 1, 2, 5, 6)
 CAPLEN_COL = 4  # not stored; always 1 in the parameter sweep
@@ -304,7 +304,7 @@ def plot_volume_and_angle():
     print(f"y = {m:.4g}x + {q:.4g}")
     return m * x + q
   line, = axA[0].plot(df[:,0], line(df[:,0],.4,.25,3.219,1), ls='dashed', c='k', lw=thinLine, zorder=3)
-  #line.set_dashes([5, 3])  # 5 pt dash, 3 pt gap
+  line.set_dashes([10, 6])  # 5 pt dash, 3 pt gap
   #axA[0].plot(df[:,0], (df[:,0]-3.219)/3.6+1, c='k', lw=.5)
   
   kwargs = {'marker': 'o', 'ms': 5, 'clip_on': False, 'zorder': 4, 'alpha':.7, 'mew':0}
@@ -448,7 +448,7 @@ def plot_volume_and_angle():
   axV[1].plot(xx**3, 4 * np.pi * (0.0104 * xx * 180) ** 3 / 3, lw=thinLine, c='k')
   xx = np.linspace(0, 4)
   line, = axA[1].plot(xx, xx/3.219, lw=thinLine, ls='dashed', c='k', zorder=3)
-  #line.set_dashes([5, 3])  # 5 pt dash, 3 pt gap
+  line.set_dashes([10, 6])  # 5 pt dash, 3 pt gap
   axA[1].axvspan(3.219, 3.832, color='whitesmoke')
   axV[1].set_xlabel('$\\phi_0^3/\\pi^3$')
   axR[1].set_xlabel('$\\phi_0/\\pi$')
